@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pepper Leaf Kitchen</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f3f8ef; --ink:#14321f; --leaf:#1f6b3a; --chili:#b3261e; --on:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f2016; --ink:#e8f3e4; --leaf:#8fd19e; --chili:#ff8a7a; --on:#0f2016; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1.05rem/1.6 system-ui, sans-serif; }
+  nav, section, footer { max-width:56rem; margin:0 auto; padding:1.25rem; }
+  nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+  a { color:var(--leaf); }
+  h1, h2 { font-family: Georgia, serif; line-height:1.1; }
+  h1 { font-size:clamp(2.5rem, 8vw, 4.5rem); margin:2rem 0 1rem; }
+  h2 { font-size:2rem; }
+  .button, button { font:inherit; border:2px solid var(--leaf); border-radius:2rem; padding:.4rem 1.2rem; cursor:pointer; }
+  .button { display:inline-block; background:var(--leaf); color:var(--on); text-decoration:none; }
+  button { background:transparent; color:var(--leaf); }
+  button[aria-pressed="true"] { background:var(--leaf); color:var(--on); }
+  .filters { display:flex; gap:.5rem; flex-wrap:wrap; }
+  ul { list-style:none; padding:0; }
+  li { display:flex; justify-content:space-between; gap:1rem; padding:1rem 0; border-bottom:1px dashed var(--leaf); }
+  li[hidden] { display:none; }
+  li p { margin:0; }
+  .price { color:var(--chili); font-weight:700; white-space:nowrap; }
+</style>
+</head>
+<body>
+<nav>
+  <strong>Pepper Leaf Kitchen</strong>
+  <span><a href="#menu">Menu</a> &nbsp; <a href="#visit">Visit</a></span>
+</nav>
+
+<section>
+  <h1>Hot food, cooked when you order.</h1>
+  <p>Fresh rice bowls, flatbreads and sweets made daily.</p>
+  <a class="button" href="#menu">See the menu</a>
+</section>
+
+<section id="menu">
+  <h2>Menu</h2>
+  <div class="filters">
+    <button data-filter="all" aria-pressed="true">All</button>
+    <button data-filter="veg" aria-pressed="false">Vegetarian</button>
+    <button data-filter="nonveg" aria-pressed="false">Non-vegetarian</button>
+  </div>
+  <ul>
+    <li data-type="veg"><div><strong>Vegetable biryani</strong><p>Fragrant rice with seasonal vegetables.</p></div><span class="price">₹160</span></li>
+    <li data-type="nonveg"><div><strong>Chicken biryani</strong><p>Slow-cooked with whole spices.</p></div><span class="price">₹220</span></li>
+    <li data-type="veg"><div><strong>Paneer wrap</strong><p>Grilled paneer, onion and mint chutney.</p></div><span class="price">₹130</span></li>
+    <li data-type="nonveg"><div><strong>Pepper chicken</strong><p>Dry roasted with black pepper and curry leaves.</p></div><span class="price">₹240</span></li>
+    <li data-type="veg"><div><strong>Gulab jamun</strong><p>Two pieces, served warm.</p></div><span class="price">₹60</span></li>
+  </ul>
+</section>
+
+<section id="visit">
+  <h2>Visit us</h2>
+  <p>Open daily, 11 am to 10 pm.<br>12 Market Street, Your City<br><a href="mailto:hello@example.com">hello@example.com</a></p>
+</section>
+
+<footer>© 2026 Pepper Leaf Kitchen</footer>
+
+<script>
+  const buttons = document.querySelectorAll('[data-filter]');
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+    document.querySelectorAll('li[data-type]').forEach(item => {
+      item.hidden = filter !== 'all' && item.dataset.type !== filter;
+    });
+  }));
+</script>
+</body>
+</html>
